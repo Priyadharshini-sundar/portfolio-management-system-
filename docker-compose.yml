@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:14
+    container_name: byld-postgres
+    environment:
+      POSTGRES_DB: byld_portfolio
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+  app:
+    build: .
+    container_name: byld-portfolio-app
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
